@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations - IndiWithin</title>
+
+  <link rel="shortcut icon" href="./favicon.png" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <style>
+    .destination-list {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 30px !important;
+      list-style: none !important;
+      padding: 0 !important;
+      margin-bottom: 40px !important;
+    }
+    
+    .destination-list > li {
+      margin-bottom: 0 !important;
+    }
+
+    .destination-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .destination-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-banner {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 12px;
+      color: #333;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge.festival {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    .badge.event {
+      background: #4ecdc4;
+      color: white;
+    }
+
+    .badge.destination {
+      background: #ffe66d;
+    }
+
+    .card-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-meta-info {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #999;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-title {
+      font-size: 18px !important;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .card-text {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 15px;
+      flex-grow: 1;
+      line-height: 1.5;
+    }
+
+    .card-button {
+      border: 2px solid #c44536;
+      color: #c44536;
+      background: transparent;
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      width: 100%;
+    }
+
+    .card-button:hover {
+      background: #c44536;
+      color: white;
+    }
+
+    @media (max-width: 1024px) {
+      .destination-list {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .destination-list {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body id="top">
+
+  <header class="header" data-header>
+    <div class="header-bottom">
+      <div class="container">
+        <a href="home.html" class="logo">
+          <img src="./assets/images/logo.png" alt="logo" style="width: 130px; height: 50px; padding-bottom: 20px;">
+        </a>
+
+        <nav class="navbar" data-navbar>
+          <div class="navbar-top">
+            <a href="#" class="logo">
+              <img src="./assets/images/logo.png" alt="logo">
+            </a>
+            <button class="nav-close-btn" aria-label="Close Menu" data-nav-close-btn>
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+
+          <ul class="navbar-list">
+            <li><a href="home.html" class="navbar-link" data-nav-link>home</a></li>
+            <li><a href="#" class="navbar-link" data-nav-link>about us</a></li>
+            <li><a href="destinations.html" class="navbar-link" data-nav-link>destinations</a></li>
+            <li><a href="packages.html" class="navbar-link" data-nav-link>packages</a></li>
+            <li><a href="#" class="navbar-link" data-nav-link>gallery</a></li>
+            <li><a href="#" class="navbar-link" data-nav-link>contact us</a></li>
+          </ul>
+        </nav>
+
+        <a href="profile.html" class="profile-icon" style="display: inline-block; width: 45px; height: 45px; border-radius: 50%; background: var(--bright-navy-blue); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none;">
+          <ion-icon name="person" style="font-size: 24px;"></ion-icon>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+
+      <section class="package" style="padding-top: 120px; background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('./assets/images/hero.jpg') center/cover no-repeat; min-height: auto;">
+        <div class="container">
+
+          <h2 class="h2 section-title" style="color: white; text-align: center; margin-bottom: 30px;">Explore Destinations, Festivals & Events</h2>
+
+          <!-- FILTER SECTION -->
+          <div class="filter-section" style="margin: 40px 0; padding: 30px; background: rgba(255, 255, 255, 0.95); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <h3 style="margin-bottom: 20px; font-size: 20px; font-weight: 600; color: var(--gunmetal);">Filter by:</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+              
+              <!-- State Filter -->
+              <div class="filter-group">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #333;">State</label>
+                <select id="stateFilter" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 14px;">
+                  <option value="">All States</option>
+                  <option value="rajasthan">Rajasthan</option>
+                  <option value="uttar-pradesh">Uttar Pradesh</option>
+                  <option value="maharashtra">Maharashtra</option>
+                  <option value="kerala">Kerala</option>
+                  <option value="goa">Goa</option>
+                  <option value="himachal-pradesh">Himachal Pradesh</option>
+                  <option value="uttarakhand">Uttarakhand</option>
+                  <option value="tamil-nadu">Tamil Nadu</option>
+                  <option value="karnataka">Karnataka</option>
+                  <option value="gujarat">Gujarat</option>
+                  <option value="west-bengal">West Bengal</option>
+                  <option value="jammu-kashmir">Jammu & Kashmir</option>
+                </select>
+              </div>
+
+              <!-- Region Filter -->
+              <div class="filter-group">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #333;">Region</label>
+                <select id="regionFilter" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 14px;">
+                  <option value="">All Regions</option>
+                  <option value="north">North India</option>
+                  <option value="south">South India</option>
+                  <option value="east">East India</option>
+                  <option value="west">West India</option>
+                  <option value="central">Central India</option>
+                  <option value="northeast">Northeast India</option>
+                </select>
+              </div>
+
+              <!-- Season Filter -->
+              <div class="filter-group">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #333;">Season</label>
+                <select id="seasonFilter" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 14px;">
+                  <option value="">All Seasons</option>
+                  <option value="winter">Winter (Dec-Feb)</option>
+                  <option value="spring">Spring (Mar-May)</option>
+                  <option value="summer">Summer (Jun-Aug)</option>
+                  <option value="monsoon">Monsoon (Sep-Nov)</option>
+                </select>
+              </div>
+
+              <!-- Itinerary Type Filter -->
+              <div class="filter-group">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #333;">Itinerary Type</label>
+                <select id="typeFilter" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 14px;">
+                  <option value="">All Types</option>
+                  <option value="destination">Destinations</option>
+                  <option value="festival">Festivals</option>
+                  <option value="event">Events</option>
+                  <option value="monument">Monuments</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div style="margin-top: 25px; display: flex; gap: 10px;">
+              <button class="btn btn-primary" style="flex: 1; padding: 12px;" onclick="applyFilters()">Apply Filters</button>
+              <button class="btn btn-secondary" style="flex: 1; padding: 12px;" onclick="resetFilters()">Reset Filters</button>
+            </div>
+          </div>
+
+          
+          <ul class="destination-list" id="destinationList">
+
+            <!-- Destination Cards -->
+            <li data-state="rajasthan" data-region="north" data-season="winter spring" data-type="destination">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge destination">Destination</div>
+                  <img src="./assets/images/jaipur.jpg" alt="Jaipur, Rajasthan" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Rajasthan, North
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      Oct-Mar
+                    </span>
+                  </div>
+                  <h3 class="card-title">Jaipur - The Pink City</h3>
+                  <p class="card-text">Experience the royal heritage of Rajasthan. Visit magnificent palaces, forts, and traditional markets while living with local families.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=jaipur'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+            <li data-state="uttar-pradesh" data-region="north" data-season="winter spring autumn" data-type="monument">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge destination">Monument</div>
+                  <img src="./assets/images/agra.jpg" alt="Taj Mahal, Agra" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Agra, UP, North
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      Year Round
+                    </span>
+                  </div>
+                  <h3 class="card-title">Taj Mahal - Agra</h3>
+                  <p class="card-text">Witness the symbol of eternal love. Experience Mughal heritage and local culture with authentic family stays in Agra.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=tajmahal'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+            <li data-state="uttar-pradesh" data-region="north" data-season="year-round" data-type="destination">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge destination">Destination</div>
+                  <img src="./assets/images/Varanasi.jpg" alt="Varanasi" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Varanasi, UP, North
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      Year Round
+                    </span>
+                  </div>
+                  <h3 class="card-title">Varanasi - Spiritual Capital</h3>
+                  <p class="card-text">Immerse in the spiritual essence of India. Experience Ganga Aarti, ancient temples, and traditional rituals with local families.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=varanasi'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+            <li data-state="jammu-kashmir" data-region="north" data-season="summer spring" data-type="destination">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge destination">Destination</div>
+                  <img src="./assets/images/kashmir.jpg" alt="Kashmir" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Kashmir, North
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      Apr-Sep
+                    </span>
+                  </div>
+                  <h3 class="card-title">Kashmir - Paradise on Earth</h3>
+                  <p class="card-text">Discover stunning valleys, pristine lakes, and warm Kashmiri hospitality. Live with local families and experience traditional houseboat stays.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=kashmir'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+            <li data-state="rajasthan" data-region="north" data-season="winter" data-type="festival">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge festival">Festival</div>
+                  <img src="./assets/images/jaipur.jpg" alt="Pushkar Fair" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Pushkar, Rajasthan
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      November
+                    </span>
+                  </div>
+                  <h3 class="card-title">Pushkar Camel Fair</h3>
+                  <p class="card-text">Experience the world's largest camel fair. Join local families in traditional celebrations, music, and cultural performances.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=pushkar-fair'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+            <li data-state="west-bengal" data-region="east" data-season="autumn" data-type="festival">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge festival">Festival</div>
+                  <img src="./assets/images/agra.jpg" alt="Durga Puja" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Kolkata, West Bengal
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      October
+                    </span>
+                  </div>
+                  <h3 class="card-title">Durga Puja Festival</h3>
+                  <p class="card-text">Witness the grandeur of Durga Puja in Kolkata. Participate in family rituals, pandal hopping, and traditional Bengali celebrations.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=durga-puja'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+            <li data-state="kerala" data-region="south" data-season="august" data-type="festival">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge festival">Festival</div>
+                  <img src="./assets/images/kashmir.jpg" alt="Onam" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Kerala, South
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      August-September
+                    </span>
+                  </div>
+                  <h3 class="card-title">Onam Festival</h3>
+                  <p class="card-text">Celebrate Kerala's harvest festival. Experience traditional Sadhya meals, boat races, and cultural performances with local families.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=onam'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+            <li data-state="maharashtra" data-region="west" data-season="march" data-type="festival">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge festival">Festival</div>
+                  <img src="./assets/images/Varanasi.jpg" alt="Holi" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Mumbai, Maharashtra
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      March
+                    </span>
+                  </div>
+                  <h3 class="card-title">Holi Festival Celebration</h3>
+                  <p class="card-text">Join the colorful celebration of Holi. Experience traditional rituals, music, and family celebrations across India.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=holi'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+            <li data-state="rajasthan" data-region="north" data-season="january" data-type="event">
+              <div class="destination-card">
+                <figure class="card-banner">
+                  <div class="badge event">Event</div>
+                  <img src="./assets/images/jaipur.jpg" alt="Desert Festival" loading="lazy">
+                </figure>
+                <div class="card-content">
+                  <div class="card-meta-info">
+                    <span class="meta-item">
+                      <ion-icon name="location-outline"></ion-icon>
+                      Jaisalmer, Rajasthan
+                    </span>
+                    <span class="meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      January-February
+                    </span>
+                  </div>
+                  <h3 class="card-title">Jaisalmer Desert Festival</h3>
+                  <p class="card-text">Experience the vibrant desert culture. Watch camel races, folk music, and traditional dance performances in the Thar Desert.</p>
+                  <button class="card-button" onclick="window.location.href='destination-detail.html?id=desert-festival'">Explore →</button>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <script>
+    function applyFilters() {
+      const state = document.getElementById('stateFilter').value;
+      const region = document.getElementById('regionFilter').value;
+      const season = document.getElementById('seasonFilter').value;
+      const type = document.getElementById('typeFilter').value;
+      
+      const cards = document.querySelectorAll('.destination-list > li');
+      
+      cards.forEach(card => {
+        let show = true;
+        
+        if (state && !card.dataset.state.includes(state)) show = false;
+        if (region && !card.dataset.region.includes(region)) show = false;
+        if (season && !card.dataset.season.includes(season)) show = false;
+        if (type && card.dataset.type !== type) show = false;
+        
+        card.style.display = show ? 'block' : 'none';
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById('stateFilter').value = '';
+      document.getElementById('regionFilter').value = '';
+      document.getElementById('seasonFilter').value = '';
+      document.getElementById('typeFilter').value = '';
+      
+      const cards = document.querySelectorAll('.destination-list > li');
+      cards.forEach(card => card.style.display = 'block');
+    }
+
+    // Check authentication
+    if (sessionStorage.getItem('isAuthenticated') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <script src="./assets/js/script.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
